@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Bloom | ICSE Resources</title>
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6c63ff;
+            --secondary: #4a44c6;
+            --accent: #ff6584;
+            --light: #f8f9ff;
+            --dark: #1a1a2e;
+            --gray: #6c757d;
+            --success: #36d399;
+            --shadow: 0 10px 30px rgba(108, 99, 255, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Download Section */
+        .download-section {
+            padding: 4rem 0;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin: 3rem auto;
+            max-width: 900px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+        }
+
+        .download-card {
+            background: linear-gradient(135deg, #f8f9ff, #eef1ff);
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px dashed var(--primary);
+        }
+
+        .download-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .download-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .download-info p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+            text-align: center;
+        }
+
+        .feature i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.4);
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        /* Subjects Section */
+        .subjects {
+            padding: 4rem 0;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .subject-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(108, 99, 255, 0.2);
+        }
+
+        .subject-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .subject-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .subject-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo i {
+            color: var(--accent);
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .footer-section p {
+            margin-bottom: 1rem;
+            color: #b0b0b0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        .author {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .download-card {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--secondary);
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 99;
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .download-card {
+                padding: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="ri-flower-line logo-icon"></i>
+                <div class="logo-text">Code Bloom</div>
+            </div>
+           
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="ri-menu-line"></i>
+            </div>
+           
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#"><i class="ri-home-line"></i> Home</a></li>
+                    <li><a href="#"><i class="ri-book-line"></i> Resources</a></li>
+                    <li><a href="#"><i class="ri-download-line"></i> Downloads</a></li>
+                    <li><a href="#"><i class="ri-question-line"></i> Help</a></li>
+                    <li><a href="#"><i class="ri-contacts-line"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Welcome to <span class="highlight">Code Bloom</span></h1>
+            <p>Your premier destination for comprehensive ICSE resources. Access previous year question papers, study materials, and expert guidance to excel in your exams.</p>
+            <a href="#download" class="btn"><i class="ri-arrow-down-line"></i> Get Resources</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Download Section -->
+        <section class="download-section" id="download">
+            <h2 class="section-title">ICSE Previous Year Questions</h2>
+            <div class="download-card">
+                <div class="download-icon">
+                    <i class="ri-file-pdf-fill"></i>
+                </div>
+                <div class="download-info">
+                    <h3>Download All Previous Year Questions (2022-2025)</h3>
+                    <p>Get unsolved question papers for all subjects in a single PDF file. Perfect for practice and exam preparation.</p>
+                   
+                    <div class="features">
+                        <div class="feature">
+                            <i class="ri-calendar-line"></i>
+                            <h4>2022-2025</h4>
+                            <p>Latest papers included</p>
+                        </div>
+                        <div class="feature">
+                            <i class="ri-book-open-line"></i>
+                            <h4>All Subjects</h4>
+                            <p>Comprehensive coverage</p>
+                        </div>
+                        <div class="feature">
+                            <i class="ri-file-text-line"></i>
+                            <h4>Unsolved</h4>
+                            <p>Practice on your own</p>
+                        </div>
+                        <div class="feature">
+                            <i class="ri-download-cloud-line"></i>
+                            <h4>Single PDF</h4>
+                            <p>Easy to download & use</p>
+                        </div>
+                    </div>
+                   
+                    <a href="https://droplapse.com/f/9kKIF0NU7y" class="btn" id="downloadBtn" target="_blank">
+                        <i class="ri-download-line"></i> Download Now
+                    </a>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">File size: 28.4 MB | Updated: March 2024</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subjects Section -->
+        <section class="subjects">
+            <h2 class="section-title">Subjects Covered</h2>
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <i class="ri-calculator-line"></i>
+                    <h3>Mathematics</h3>
+                    <p>Comprehensive collection of math problems with solutions and practice sheets.</p>
+                </div>
+                <div class="subject-card">
+                    <i class="ri-flask-line"></i>
+                    <h3>Science</h3>
+                    <p>Physics, Chemistry, and Biology papers with diagrams and experimental questions.</p>
+                </div>
+                <div class="subject-card">
+                    <i class="ri-global-line"></i>
+                    <h3>Social Studies</h3>
+                    <p>History, Civics, and Geography questions with maps and important dates.</p>
+                </div>
+                <div class="subject-card">
+                    <i class="ri-english-input"></i>
+                    <h3>English</h3>
+                    <p>Language and Literature papers with comprehension and writing sections.</p>
+                </div>
+                <div class="subject-card">
+                    <i class="ri-computer-line"></i>
+                    <h3>Computer</h3>
+                    <p>Programming concepts, algorithms, and practical questions with solutions.</p>
+                </div>
+                <div class="subject-card">
+                    <i class="ri-heart-line"></i>
+                    <h3>Additional Subjects</h3>
+                    <p>Economics, Commercial Studies, Environmental Science, and more.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="ri-flower-line"></i>
+                        Code Bloom
+                    </div>
+                    <p>Your trusted source for ICSE resources and study materials. We're committed to helping students excel in their exams with comprehensive, up-to-date materials.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="ri-facebook-fill"></i></a>
+                        <a href="#"><i class="ri-twitter-fill"></i></a>
+                        <a href="#"><i class="ri-instagram-line"></i></a>
+                        <a href="#"><i class="ri-youtube-fill"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#" style="color: #b0b0b0; text-decoration: none;">Home</a></p>
+                    <p><a href="#" style="color: #b0b0b0; text-decoration: none;">Resources</a></p>
+                    <p><a href="#" style="color: #b0b0b0; text-decoration: none;">Previous Year Papers</a></p>
+                    <p><a href="#" style="color: #b0b0b0; text-decoration: none;">Study Notes</a></p>
+                    <p><a href="#" style="color: #b0b0b0; text-decoration: none;">Contact Us</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="ri-map-pin-line" style="margin-right: 8px;"></i> 123 Education Street, Knowledge City</p>
+                    <p><i class="ri-mail-line" style="margin-right: 8px;"></i> info@codebloom.com</p>
+                    <p><i class="ri-phone-line" style="margin-right: 8px;"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Code Bloom. All rights reserved. | Designed with <i class="ri-heart-fill" style="color: var(--accent);"></i> by <span class="author">Abhinav</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+       
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.innerHTML = navMenu.classList.contains('active')
+                ? '<i class="ri-close-line"></i>'
+                : '<i class="ri-menu-line"></i>';
+        });
+       
+        // Download button animation
+        const downloadBtn = document.getElementById('downloadBtn');
+       
+        downloadBtn.addEventListener('mouseenter', () => {
+            downloadBtn.innerHTML = '<i class="ri-download-line"></i> Downloading...';
+        });
+       
+        downloadBtn.addEventListener('mouseleave', () => {
+            downloadBtn.innerHTML = '<i class="ri-download-line"></i> Download Now';
+        });
+       
+        // Add click counter for download button
+        let downloadCount = 0;
+        downloadBtn.addEventListener('click', () => {
+            downloadCount++;
+            console.log(`Download clicked ${downloadCount} times`);
+           
+            // Show a thank you message after a delay
+            setTimeout(() => {
+                alert('Thank you for downloading! Good luck with your studies!');
+            }, 1000);
+        });
+       
+        // Add animation to subject cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+       
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+       
+        // Observe subject cards
+        document.querySelectorAll('.subject-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+       
+        // Add current year to footer
+        document.querySelector('.copyright p').innerHTML = document.querySelector('.copyright p').innerHTML.replace('2024', new Date().getFullYear());
+    </script>
+</body>
+</html>
